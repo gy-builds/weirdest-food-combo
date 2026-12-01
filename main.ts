@@ -9,8 +9,11 @@ import { join } from "node:path";
 const ENTRY =
   "Peanut butter and pickles: the crunch of betrayal, the creaminess of forgiveness — a sandwich that has seen things and forgiven them.";
 
-if (ENTRY.length < 1 || ENTRY.length > 199) {
-  throw new Error(`entry length ${ENTRY.length} is outside the 1-199 gate`);
+// Gate: entry.txt must be 1-MAX_CHARS characters of UTF-8 text, not only whitespace.
+const MAX_CHARS = 199;
+
+if (ENTRY.length < 1 || ENTRY.length > MAX_CHARS) {
+  throw new Error(`entry length ${ENTRY.length} is outside the 1-${MAX_CHARS} gate`);
 }
 if (!ENTRY.trim()) {
   throw new Error("entry must not be only whitespace");
